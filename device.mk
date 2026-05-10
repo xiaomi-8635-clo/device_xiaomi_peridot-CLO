@@ -624,3 +624,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/peridot/proprietary/odm/etc/izat_device.conf:$(TARGET_COPY_OUT_VENDOR)/etc/izat.conf
+
+# GameBar
+$(call inherit-product, packages/apps/GameBar/gamebar.mk)
