@@ -712,3 +712,6 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
+
+# GameBar
+$(call inherit-product, packages/apps/GameBar/gamebar.mk)
