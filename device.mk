@@ -32,7 +32,8 @@ TARGET_COMMON_QTI_COMPONENTS := \
     alarm \
     av \
     bt \
-    telephony
+    telephony \
+    wfd
 
 TARGET_USE_AIDL_QTI_BT_AUDIO := true
 
@@ -118,6 +119,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery
+
+# WFD
+PRODUCT_PACKAGES += \
+    android.media.audio.common.types-V4-cpp
 
 # Camera
 PRODUCT_PACKAGES += \
