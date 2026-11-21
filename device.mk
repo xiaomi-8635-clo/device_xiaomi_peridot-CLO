@@ -28,7 +28,10 @@ TARGET_BOARD_PLATFORM := pineapple
 TARGET_PROVIDES_POWERHAL := true
 TARGET_USES_KERNEL_PLATFORM := false
 
-TARGET_COMMON_QTI_COMPONENTS := bt
+TARGET_COMMON_QTI_COMPONENTS := \
+    alarm \
+    bt
+
 TARGET_USE_AIDL_QTI_BT_AUDIO := true
 
 # Reduce system server verbosity
