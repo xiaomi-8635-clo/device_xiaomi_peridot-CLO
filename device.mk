@@ -436,6 +436,7 @@ PRODUCT_PACKAGES += \
     ApertureOverlayPeridot \
     CarrierConfigOverlayPeridot \
     FrameworkOverlayPeridot \
+    GameBarOverlayPeridot \
     Launcher3DeviceOverlayPeridot \
     NfcOverlayPeridot \
     SecureElementOverlayPeridot \
