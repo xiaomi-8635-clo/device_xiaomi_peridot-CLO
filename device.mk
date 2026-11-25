@@ -529,6 +529,13 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.beluga.t=0x240 \
     log.tag.vendor.qti.hardware.servicetrackeraidl-service=E
 
+# Perf / Power / Learning Module configs
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/perf,$(TARGET_COPY_OUT_VENDOR)/etc/perf) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/pwr,$(TARGET_COPY_OUT_VENDOR)/etc/pwr) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/lm,$(TARGET_COPY_OUT_VENDOR)/etc/lm) \
+    $(LOCAL_PATH)/configs/odm/thermalbreakboostconfig.xml:$(TARGET_COPY_OUT_ODM)/etc/thermalbreakboostconfig.xml
+
 
 # Luna Sf
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
