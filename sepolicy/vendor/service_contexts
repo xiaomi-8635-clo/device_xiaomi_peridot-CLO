@@ -14,3 +14,6 @@ vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default                    u:object
 
 # Mlipay
 vendor.xiaomi.hardware.mlipay.IMlipayService/default        u:object_r:hal_mlipay_service:s0
+
+# SnapdragonServices
+vendor.qti.snapdragonServices.ISnapdragonServices/default u:object_r:vendor_snapdragon_services_service:s0
