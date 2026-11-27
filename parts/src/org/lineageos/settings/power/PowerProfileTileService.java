@@ -111,12 +111,7 @@ public class PowerProfileTileService extends TileService {
             applyProfile(PowerProfile.DEFAULT);
         } else {
             PowerProfile current = getCurrentProfile();
-            PowerProfile saved = getSavedProfile();
-            
-            if (current != saved && saved != PowerProfile.UNKNOWN) {
-                Log.d(TAG, "Reboot detected, restoring saved profile: " + saved);
-                applyProfile(saved);
-            } else if (current == PowerProfile.UNKNOWN) {
+            if (current == PowerProfile.UNKNOWN) {
                 Log.w(TAG, "Unknown profile detected, falling back to DEFAULT");
                 applyProfile(PowerProfile.DEFAULT);
             } else {
@@ -474,13 +469,6 @@ public class PowerProfileTileService extends TileService {
                 .putInt(POWER_PROFILE_PREF_KEY, profile.getValue())
                 .apply();
         }
-    }
-
-    private PowerProfile getSavedProfile() {
-        if (mSharedPrefs == null) return PowerProfile.DEFAULT;
-        
-        int savedValue = mSharedPrefs.getInt(POWER_PROFILE_PREF_KEY, PowerProfile.DEFAULT.getValue());
-        return PowerProfile.fromValue(savedValue);
     }
 
     private void savePreviousProfile(PowerProfile profile) {
