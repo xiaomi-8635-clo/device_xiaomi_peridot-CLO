@@ -22,4 +22,4 @@
 121600    Genshin             48000          1150        1000
 122700    StarRail            48000          1150        1000
 122800    ZenlessZoneZero     48000          1150        1000
-0         Default             48000          1150        100
+0         Default             48000          1150        1000
