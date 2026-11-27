@@ -1612,6 +1612,15 @@ odm/lib64/libQnnModelDlc.so
 odm/lib64/libQnnSaver.so
 odm/lib64/libQnnSystem.so
 
+# Perf
+vendor/lib64/libaodoptfeature.so;DISABLE_DEPS|b9cdebecd0b1a27782b17c43928b32279325b10f
+vendor/lib64/libcamerapoweroptfeature.so;DISABLE_DEPS|85abe9f3441a9e5dc80a11a586edc903d43aefd4
+vendor/lib64/libgamepoweroptfeature.so;DISABLE_DEPS|8cf9e9fe8368bf2dc0c71554ccd83aad17049d00
+vendor/lib64/liboffscreenpoweroptfeature.so;DISABLE_DEPS|4f9ad03fbdf98b91bb831f4a0488df6923dd9154
+vendor/lib64/libpsmoptfeature.so;DISABLE_DEPS|3999f4e9cb25963c389cec96d1ed7870e1f63323
+vendor/lib64/libqti-jankrescue.so;DISABLE_DEPS|aabc33e3b72032ffae0883c322cf102315c320cb
+vendor/lib64/libvideooptfeature.so;DISABLE_DEPS|e70e32a1a56a072c828140e3b3177c1785ecd429
+
 # Peripheral manager
 vendor/bin/pm-proxy
 vendor/bin/pm-service
