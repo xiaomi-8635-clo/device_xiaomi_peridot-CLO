@@ -535,7 +535,6 @@ blob_fixups: blob_fixups_user_type = {
     (
         'odm/lib64/libaudioroute_ext.so',
         'vendor/lib64/libagm.so',
-        'vendor/lib64/libar-pal.so',
         'vendor/lib64/libkaraokepal.so',
         'vendor/lib64/libmcs.so',
     ): blob_fixup()
@@ -543,6 +542,19 @@ blob_fixups: blob_fixups_user_type = {
             'libaudioroute.so',
             'libaudioroute-v34.so'
     ),
+    'vendor/lib64/libar-pal.so': blob_fixup()
+        .replace_needed(
+            'libaudioroute.so',
+            'libaudioroute-v34.so'
+        )
+        .binary_regex_replace(
+            b'\x84\x65\x81\x52\xe5\x03\x18\xaa\xe6\x03\x19\xaa\x13\x70\x03\x94',
+            b'\x84\x65\x81\x52\xe5\x03\x18\xaa\xe6\x03\x19\xaa\x1f\x20\x03\xd5',
+        )
+        .binary_regex_replace(
+            b'\x84\x69\x81\x52\xe5\x03\x16\xaa\xe6\x03\x18\xaa\x47\x6f\x03\x94',
+            b'\x84\x69\x81\x52\xe5\x03\x16\xaa\xe6\x03\x18\xaa\x1f\x20\x03\xd5',
+        ),
     'vendor/etc/init/nicmd.rc': blob_fixup()
         .regex_replace(
             r'(service\s+vendor\.nicmd\s+/system/vendor/bin/nicmd\s*\n\s*class\s+main)',
