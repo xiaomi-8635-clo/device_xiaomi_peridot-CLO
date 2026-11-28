@@ -114,3 +114,6 @@
 
 # TEE
 /dev/0:0:0:2 u:object_r:vendor_bsg_device:s0
+
+# QRTR
+/vendor/bin/qrtr-lookup u:object_r:vendor_qti_init_shell_exec:s0
