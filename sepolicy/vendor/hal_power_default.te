@@ -10,6 +10,7 @@ allow hal_power_default sysfs:dir search;
 allow hal_power_default sysfs:file rw_file_perms;
 allow hal_power_default sysfs_devices_system_cpu:dir search;
 allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+allow hal_power_default vendor_sysfs_sensors:file { open write };
 
 # hal-display cpuset (CpusetHalDisplay)
 allow hal_power_default cgroup:dir search;
@@ -23,3 +24,4 @@ binder_call(hal_power_default, hal_graphics_composer_default)
 allow hal_power_default sysfs_thermal:dir search;
 allow hal_power_default sysfs_thermal:file rw_file_perms;
 allow hal_power_default sysfs_thermal:lnk_file r_file_perms;
+
