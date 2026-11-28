@@ -107,3 +107,7 @@
 
 # SnapdragonServices
 /vendor/bin/snapdragon_services    u:object_r:vendor_snapdragon_services_exec:s0
+
+# IR HAL
+/dev/lirc0                                                            u:object_r:lirc_device:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.ir-service\.lineage u:object_r:hal_ir_default_exec:s0
