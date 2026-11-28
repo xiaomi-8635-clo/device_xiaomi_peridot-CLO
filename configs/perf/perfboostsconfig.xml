@@ -37,7 +37,7 @@
         <!-- Type="1", main launch boost of 2sec -->
         <Config
             Id="0x00001081" Type="1" Enable="true" Timeout="2000" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x40810000, 3148000, 0x40810100, 2265000, 0x40810200, 3302000, 0x4400C300, 2956000, 0x41848000, 0x104410,
+            Resources="0x40C00000, 0x1, 0x40810000, 3148000, 0x40810100, 2265000, 0x40810200, 3302000, 0x40804300, 2956, 0x41848000, 0x104410,
                        0x41844000, 0x104410, 0x42C10000, 0x1, 0x43488000, 0x401640,
                        0x43458000, 0x1B8A00, 0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x7f, 0x5FC08000, 0x3" />
 
@@ -54,7 +54,7 @@
         <!-- Type="1", main launch of 2sec -->
         <Config
            Id="0x00001081" Type="1" Enable="true" Timeout="1200" Target="cliffs"
-           Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+           Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                       0x40800000, 2361, 0x40800100, 1344, 0x40800200, 2150, 0x42C10000, 0x1,
                       0x41844000, 0xE3C88, 0x43458000, 0x148200, 0x5FC00000, 0x7f, 0x5FC08000, 0x3" />
 
@@ -76,10 +76,10 @@
         <!-- Type="201", Camera App Launch Boost -->
         <Config
             Id="0x00001081" Type="201" Enable="true" Timeout="500" Target="pineapple"
-            Resources="0x4400C100, 0XFFF, 0x40810100, 0XFFF,
-                       0x4400C000, 0XFFF, 0x40810000, 0XFFF,
-                       0x4400C200, 0XFFF, 0x40810200, 0XFFF,
-                       0x4400C300, 0XFFF, 0x40810300, 0XFFF,
+            Resources="0x40804100, 0XFFF, 0x40810100, 0XFFF,
+                       0x40804000, 0XFFF, 0x40810000, 0XFFF,
+                       0x40804200, 0XFFF, 0x40810200, 0XFFF,
+                       0x40804300, 0XFFF, 0x40810300, 0XFFF,
                        0x42804000, 0x0, 0x43498000, 4224000,
                        0x4349C000, 2035200, 0x434A0000, 1066000,
                        0X43C20000, 4096" />
@@ -185,7 +185,7 @@
         <!-- Type="7", main launch boost of 2sec -->
         <Config
             Id="0x00001081" Type="7" Enable="true" Timeout="2000" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x4080C300, 2956800, 0x40810000, 9999999, 0x40810100, 9999999, 0x40810200, 9999999,
                        0x40808300, 2956800, 0x41848000, 0x104410, 0x41844000, 0x104410, 0x42C10000, 0x1,
                        0x43488000, 0x401640, 0x43458000, 0x1B8A00, 0x4281C000, 2000, 0x4100C000, 0x3" />
@@ -209,7 +209,7 @@
 
         <Config
             Id="0x00001081" Type="7" Enable="true" Timeout="2000" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x4080C000, 1708800, 0x4080C100, 1593600, 0x4080C200, 1766400,
                        0x40808000, 1190400, 0x40808100, 1113600, 0x40808200, 1209600,
                        0x42C10000, 0x1, 0x4303C000, 0xC3500, 0x41844000, 0xE3C88, 0x43458000, 0x148200,
@@ -308,7 +308,7 @@
         <Config
             Id="0x00001081" Type="10" Enable="true" Timeout="600" Target="pineapple"
             Resources="0x40C00000, 0x1, 0x40810000, 3148000, 0x40810100, 2265000, 0x40810200, 3302000,
-                       0x4400C300, 2956000, 0x40808300, 2956800, 0x41848000, 0x104410,
+                       0x40804300, 2956, 0x40808300, 2956800, 0x41848000, 0x104410,
                        0x41844000, 0x104410, 0x42C10000, 0x1, 0x43488000, 0x401640,
                        0x43458000, 0x1B8A00, 0x4281C000, 2000, 0x4100C000, 0x3 " />
 
@@ -322,7 +322,7 @@
         <!-- SCHED_TASK_BOOST resource opcode, value-->
         <Config
            Id="0x00001081" Type="10" Enable="true" Timeout="1000" Target="cliffs"
-           Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+           Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                       0x40800000, 2073, 0x40800100, 1344, 0x40800200, 1900, 0x40C80000, 0x0" />
     <!--app launch boost (attach application) -->
         <!-- SCHED_TASK_BOOST resource opcode, value-->
@@ -346,23 +346,23 @@
         <!-- GPU DISABLE resource opcode, value-->
         <Config
             Id="0x00001082" Type="1" Enable="true" Timeout="400" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x40810000, 3148000, 0x40810100, 2265000, 0x40810200, 3302000, 0x4400C300, 2956000, 0x41848000, 0x104410,
+            Resources="0x40C00000, 0x1, 0x40810000, 3148000, 0x40810100, 2265000, 0x40810200, 3302000, 0x40804300, 2956, 0x41848000, 0x104410,
                        0x41844000, 0x104410, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43488000, 0x401640,
                        0x43458000, 0x193138, 0x4281C000, 2000" />
         <Config
             Id="0x00001082" Type="2" Enable="true" Timeout="400" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x40810000, 3148000, 0x40810100, 2265000, 0x40810200, 3302000, 0x4400C300, 2956000, 0x41818000, 0x104410,
+            Resources="0x40C00000, 0x1, 0x40810000, 3148000, 0x40810100, 2265000, 0x40810200, 3302000, 0x40804300, 2956, 0x41818000, 0x104410,
                        0x41844000, 0x104410, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43488000, 0x401640,
                        0x43458000, 0x193138, 0x4281C000, 2000" />
 
 
         <Config
             Id="0x00001082" Type="1" Enable="true" Timeout="800" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                       0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF, 0x5FC00000, 0x7f" />
         <Config
             Id="0x00001082" Type="2" Enable="true" Timeout="800" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                       0x40800000, 1401, 0x40800100, 1344, 0x40800200, 1651, 0x5FC00000, 0x7f" />
 
     <!--app attach launch base boost (LL app attach) -->
@@ -382,7 +382,7 @@
         <!-- CPUBOOST_MIN_FREQ TITANIUM Core resource opcode, value-->
         <Config
             Id="0x00001083" Enable="true" Timeout="400" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999, 0x4400C300, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF, 0x40804300, 0xFFF,
                        0x40810000, 9999999, 0x40810100, 9999999, 0x40810200, 9999999, 0x40810300, 9999999, 0x5FC00000, 0x7f, 0x5FC08000, 0x3" />
         <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
         <!-- CPUBOOST_MAX_FREQ LITTLE Core resource opcode, value-->
@@ -392,7 +392,7 @@
         <!-- CPUBOOST_MIN_FREQ PRIME Core resource opcode, value-->
         <Config
             Id="0x00001083" Enable="true" Timeout="400" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF, 0x5FC00000, 0x7f, 0x5FC08000, 0x3" />
 
     <!--Exit app Animation boost -->
@@ -689,7 +689,7 @@
         <!-- Type="", MTP boost -->
         <Config
             Id="0x00001086" Enable="true" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C300, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804300, 0xFFF,
                        0x40810000, 1800000, 0x40810100, 1400000, 0x40810300, 1800000, 0x40C48000,0x3F" />
         <!-- SCHEDBOOST resource opcode, value-->
         <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
@@ -703,7 +703,7 @@
         <!-- Type="", MTP boost -->
         <Config
             Id="0x00001086" Enable="true" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x40800000, 1401, 0x40800100, 1344, 0x40800200, 1459, 0x42C10000, 0x1" />
 
     <!--Drag boost-->
@@ -815,8 +815,8 @@
 
         <Config
             Id="0x00001088" Enable="true" Target="pineapple"
-            Resources="0x40C00000, 0x2, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
-                       0x4400C300, 9999999, 0x40810000, 9999999, 0x40810100, 9999999, 0x40810200, 9999999,
+            Resources="0x40C00000, 0x2, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
+                       0x40804300, 0xFFF, 0x40810000, 9999999, 0x40810100, 9999999, 0x40810200, 9999999,
                        0x40810300, 9999999, 0x40CA0000, 0, 0x40CCC000, 0" />
 
         <!-- CPUBOOST_MAX_FREQ BIG Core resource opcode, value-->
@@ -831,7 +831,7 @@
         <!-- Type="", Package Install boost -->
         <Config
             Id="0x00001088" Enable="true" Target="cliffs"
-            Resources="0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999, 0x40800000, 0xFFF,
+            Resources="0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF, 0x40800000, 0xFFF,
                        0x40800100, 0xFFF, 0x40800200, 0xFFF, 0x40CA0000, 0, 0x40C00000, 2,
                        0x40CCC000, 0" />
 
@@ -849,8 +849,8 @@
 
         <Config
             Id="0x00001089" Enable="true" Timeout="1500" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
-                       0x4400C300, 9999999, 0x40810000, 9999999, 0x40810100, 9999999, 0x40810200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
+                       0x40804300, 0xFFF, 0x40810000, 9999999, 0x40810100, 9999999, 0x40810200, 9999999,
                        0x40810300, 9999999" />
 
         <!-- SCHEDBOOST resource opcode, value-->
@@ -863,7 +863,7 @@
         <!-- Type="", Rotation latency boost -->
         <Config
             Id="0x00001089" Enable="true" Timeout="800" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x40800000, 2073, 0x40800100, 1344, 0x40800200, 1766" />
 
     <!--Rotation animation boost-->
@@ -1868,13 +1868,13 @@
         <!-- PULL DOWN STATUS BAR-->
         <Config
             Id="0x000011A0" Type="1" Enable="true" Timeout="500" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C300, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804300, 0xFFF,
                        0x40810000, 1708000, 0x40810100, 2035000, 0x40810300, 1708000,
                        0x42804000, 0x0, 0X42808000, 0x0" />
 
         <Config
             Id="0x000011A0" Type="1" Enable="true" Timeout="500" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x40800000, 2073, 0x40800100, 1344, 0x40800200, 1900,
                        0x42804000, 0x0, 0X42808000, 0x0" />
 
@@ -1890,13 +1890,13 @@
         <!-- UNLOCK SCREEN -->
         <Config
             Id="0x000011A0" Type="2" Enable="true" Timeout="500" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C300, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804300, 0xFFF,
                        0x40810000, 1708000, 0x40810100, 2035000, 0x40810300, 1708000,
                        0x42804000, 0x5, 0X42808000, 0x0" />
 
         <Config
             Id="0x000011A0" Type="2" Enable="true" Timeout="500" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x40800000, 2073, 0x40800100, 1344, 0x40800200, 1900,
                        0x42804000, 0x0, 0X42808000, 0x0" />
 
@@ -1912,13 +1912,13 @@
         <!-- LANDSCAPE TO RECNT TASK -->
         <Config
             Id="0x000011A0" Type="10" Enable="true" Timeout="500" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C300, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804300, 0xFFF,
                        0x40810000, 2342000, 0x40810100, 2035000, 0x40810300, 2342000,
                        0x42804000, 0x0, 0X42808000, 0x0" />
 
         <Config
             Id="0x000011A0" Type="10" Enable="true" Timeout="500" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x40800000, 2073, 0x40800100, 1344, 0x40800200, 1900,
                        0x42804000, 0x0, 0X42808000, 0x0" />
 
@@ -1934,14 +1934,14 @@
         <!-- GESTURE ANIMATION -->
         <Config
             Id="0x000011A0" Type="11" Enable="true" Timeout="500" Target="pineapple"
-            Resources="0x40C00000, 0x1, 0x4400C000, 2707000, 0x4400C100, 2035000, 0x4400C300, 2707000,
+            Resources="0x40C00000, 0x1, 0x40804000, 2707, 0x40804100, 2035, 0x40804300, 2707,
                        0x40810000, 1497000, 0x40810100, 2035000, 0x40810300, 1497000,
                        0x42804000, 0x5, 0X42808000, 0x0" />
 
 
         <Config
             Id="0x000011A0" Type="11" Enable="true" Timeout="500" Target="cliffs"
-            Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+            Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                        0x40800000, 2073, 0x40800100, 1344, 0x40800200, 1900,
                        0x42804000, 0x0, 0X42808000, 0x0" />
 
@@ -1970,14 +1970,14 @@
         <!-- Type="1", bluetooth boost of 3sec-->
         <Config
                 Id="0x000011C0" Type="1" Enable="true" Timeout="3000" Target="pineapple"
-                Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999, 0x4400C300, 9999999,
+                Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF, 0x40804300, 0xFFF,
                            0x40810000, 9999999, 0x40810100, 9999999, 0x40810200, 9999999, 0x40810300, 9999999, 0x41818000, 0xFF,
                            0x41800000, 0xFF, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43430100, 0x28C5,
                            0x43400000, 0xFFFF, 0x4281C000, 2000" />
 
         <Config
                 Id="0x000011C0" Type="1" Enable="true" Timeout="3000" Target="cliffs"
-                Resources="0x40C00000, 0x1, 0x4400C000, 9999999, 0x4400C100, 9999999, 0x4400C200, 9999999,
+                Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40804200, 0xFFF,
                            0x40800000, 0xFFF, 0x40800100, 0xFFF, 0x40800200, 0xFFF, 0x41818000, 0xFF,
                            0x41800000, 0xFF, 0x40400000, 0x1, 0x42C10000, 0x1, 0x43430100, 0x28C5,
                            0x43400000, 0xFFFF, 0x4281C000, 2000" />
