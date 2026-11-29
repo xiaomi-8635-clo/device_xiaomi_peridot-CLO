@@ -930,8 +930,7 @@
     <!-- Expensive rendering (peridot, generated from powerhint.json EXPENSIVE_RENDERING) -->
         <Config
             Id="0x000010A5" Enable="true" Timeout="0" Target="pineapple,cliffs"
-            Resources="0x4280C000, 353, 0x40CE8000, 1, 0x43034000, 4, 0x4183C000, 4,
-                       0x43020000, 60, 0x41834000, 60" />
+            Resources="0x4280C000, 633" />
 
     <!-- Doze hint -->
     <Config
