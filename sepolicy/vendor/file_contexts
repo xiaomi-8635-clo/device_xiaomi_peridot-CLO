@@ -117,3 +117,6 @@
 
 # QRTR
 /vendor/bin/qrtr-lookup u:object_r:vendor_qti_init_shell_exec:s0
+
+# Duck RKP
+/vendor/bin/duck_rkp    u:object_r:duck_rkp_exec:s0
