@@ -7,9 +7,3 @@ service vendor.charging /vendor/bin/charging
 
 on property:persist.sys.charge.mode=*
     setprop persist.vendor.charge.mode ${persist.sys.charge.mode}
-
-on property:vendor.charging.thermald=stop
-    stop mi_thermald
-
-on property:vendor.charging.thermald=start
-    start mi_thermald

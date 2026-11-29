@@ -31,24 +31,23 @@ constexpr const char* kReadCurrentNode = "/sys/class/power_supply/battery/curren
 constexpr const char* kTempNode = "/sys/class/power_supply/battery/temp";
 constexpr const char* kStatusNode = "/sys/class/power_supply/battery/status";
 constexpr const char* kBypassNode = "/sys/class/qcom-battery/bypass_charging_enable";
+constexpr const char* kFastchargeNode = "/sys/class/qcom-battery/fastcharge_enable";
+constexpr const char* kRemoveTempLimitNode = "/sys/class/qcom-battery/remove_temp_limit";
 
 constexpr const char* kModeProp = "persist.vendor.charge.mode";
-constexpr const char* kThermaldProp = "vendor.charging.thermald";
 
 constexpr long mA(long v) { return v * 1000; }
 
-constexpr int kTickSec = 5;
-constexpr int kSlots = 6;
-constexpr int kLimitEverySlots = 3;
+constexpr int kTickSec = 10;
 constexpr int kModes = 3;
 
 constexpr long kCeilingDeciC = 480;
 constexpr long kResumeDeciC = 460;
 
-constexpr long kProfiles[kModes][kSlots] = {
-    {mA(3000), mA(3000), mA(3000), mA(3000), mA(3000), mA(3000)},
-    {mA(6000), mA(6000), mA(6000), mA(6000), mA(6000), mA(3000)},
-    {mA(12500), mA(12500), mA(12500), mA(12500), mA(12500), mA(3000)},
+constexpr long kProfiles[kModes] = {
+    mA(3000),
+    mA(6000),
+    mA(12500),
 };
 
 volatile sig_atomic_t g_stop = 0;
@@ -116,43 +115,45 @@ class Governor {
         readLong(kTempNode, &temp);
 
         if (paused_) {
-            setThermald(true);
             if (temp > kResumeDeciC) return;
             paused_ = false;
             LOGI("%.1fC, resuming", temp / 10.0);
         } else if (temp >= kCeilingDeciC) {
             paused_ = true;
-            LOGW("%.1fC, pausing and handing over to mi_thermald", temp / 10.0);
-            setThermald(true);
+            remove_temp_limit_.set(0);
+            current_.forget();
+            limit_.forget();
+            fastcharge_.forget();
+            remove_temp_limit_.forget();
+            LOGW("%.1fC, pausing for mi_thermald", temp / 10.0);
             return;
         }
-
-        if (!setThermald(false)) return;
 
         int mode = currentMode();
         if (mode != last_mode_) {
             LOGI("mode %d", mode);
             last_mode_ = mode;
-            slot_ = 0;
         }
 
-        if (slot_ % kLimitEverySlots == 0) limit_.set(0);
-        current_.set(kProfiles[mode][slot_]);
+        const bool boosted = mode > 0;
+        limit_.set(0);
+        remove_temp_limit_.set(boosted ? 1 : 0);
+        fastcharge_.set(boosted ? 2 : 0);
+        current_.set(kProfiles[mode]);
 
         long now = 0;
         readLong(kReadCurrentNode, &now);
-        LOGD("slot %d mode %d %.1fC current_now %ld", slot_, mode, temp / 10.0, now);
-
-        slot_ = (slot_ + 1) % kSlots;
+        LOGD("mode %d %.1fC current_now %ld", mode, temp / 10.0, now);
     }
 
     void release() {
         paused_ = false;
-        slot_ = 0;
         last_mode_ = -1;
+        remove_temp_limit_.set(0);
         current_.forget();
         limit_.forget();
-        setThermald(true);
+        fastcharge_.forget();
+        remove_temp_limit_.forget();
     }
 
   private:
@@ -161,23 +162,11 @@ class Governor {
         return (m >= 0 && m < kModes) ? static_cast<int>(m) : 0;
     }
 
-    bool setThermald(bool run) {
-        if (thermald_running_ == (run ? 1 : 0)) return true;
-        if (!android::base::SetProperty(kThermaldProp, run ? "start" : "stop")) {
-            LOGW("failed to set %s", kThermaldProp);
-            return false;
-        }
-        thermald_running_ = run ? 1 : 0;
-        LOGI("mi_thermald %s", run ? "start" : "stop");
-        if (!run) usleep(300 * 1000);
-        return true;
-    }
-
     Node current_{kCurrentNode};
     Node limit_{kLimitNode};
-    int slot_ = 0;
+    Node fastcharge_{kFastchargeNode};
+    Node remove_temp_limit_{kRemoveTempLimitNode};
     int last_mode_ = -1;
-    int thermald_running_ = -1;
     bool paused_ = false;
 };
 

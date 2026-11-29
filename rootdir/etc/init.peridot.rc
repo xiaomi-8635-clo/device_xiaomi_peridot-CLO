@@ -347,6 +347,8 @@ on property:sys.boot_completed=1
     chmod 0664 /sys/class/qcom-battery/bypass_charging_enable
     chown system system /sys/class/qcom-battery/bypass_charging_mode
     chmod 0664 /sys/class/qcom-battery/bypass_charging_mode
+    chown system system /sys/class/qcom-battery/remove_temp_limit
+    chmod 0664 /sys/class/qcom-battery/remove_temp_limit
 
 service qrtr-lookup /vendor/bin/qrtr-lookup
     class core
