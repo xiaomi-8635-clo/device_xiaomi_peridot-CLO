@@ -101,3 +101,6 @@
 
 # SnapdragonServices
 /vendor/bin/snapdragon_services    u:object_r:vendor_snapdragon_services_exec:s0
+
+# Duck RKP
+/vendor/bin/duck_rkp    u:object_r:duck_rkp_exec:s0

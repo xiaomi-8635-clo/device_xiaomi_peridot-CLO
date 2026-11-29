@@ -17,3 +17,6 @@ vendor.xiaomi.hardware.mlipay.IMlipayService/default        u:object_r:hal_mlipa
 
 # SnapdragonServices
 vendor.qti.snapdragonServices.ISnapdragonServices/default u:object_r:vendor_snapdragon_services_service:s0
+
+# Duck RKP
+vendor.penguin.duckrkp.IDuckRkp/default    u:object_r:hal_duck_rkp_service:s0
