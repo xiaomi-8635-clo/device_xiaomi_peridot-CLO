@@ -543,6 +543,10 @@ PRODUCT_COPY_FILES += \
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
 $(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
+# Thermal Configs
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/thermal,$(TARGET_COPY_OUT_ODM)/etc)
+
 # QSPA
 PRODUCT_PACKAGES += \
     vendor.qti.qspa-service \
