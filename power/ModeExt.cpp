@@ -33,8 +33,9 @@ DirectNode gNodes[] = {
     {"/proc/sys/walt/sched_util_busy_hyst_cpu_ns", "0 0 0 0 0 0 0 0", false, false},                    // WaltBusyHystCpuNs
     {"/proc/sys/walt/sched_downmigrate", "65 85", true, false},                                         // WaltSchedDownmigrate
     {"/proc/sys/walt/sched_upmigrate", "71 95", true, false},                                          // WaltSchedUpmigrate
+    {"/sys/class/thermal/thermal_message/sconfig", "0", false, false},                                 // ThermalSconfig
 };
-constexpr int kNumNodes = 7;
+constexpr int kNumNodes = 8;
 
 constexpr int kGAMELock[] = {
     0x4280C000, 353,      // GPUMinFreq (prevent bottom-OPP dips between frames)
@@ -64,6 +65,7 @@ constexpr DirectWrite kGAMEWrites[] = {
     {4, "5000000 5000000 5000000 5000000 5000000 5000000 5000000 4000000"}, // WaltBusyHystCpuNs
     {5, "45 60"},                                                           // WaltSchedDownmigrate
     {6, "65 85"},                                                           // WaltSchedUpmigrate
+    {7, "6"},                                                               // ThermalSconfig
 };
 constexpr Mode kGAMEMasks[] = {Mode::LAUNCH};
 constexpr Boost kGAMEBoostMasks[] = {Boost::INTERACTION};
