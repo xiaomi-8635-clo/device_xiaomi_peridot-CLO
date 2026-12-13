@@ -406,8 +406,7 @@ SPAMMY_LOG_TAGS_E := \
     ConstraintSet \
     qcrilNrd \
     AdrenoVK-0 \
-    GPQeSE-HAL \
-    powerhal-libperfmgr
+    GPQeSE-HAL
 
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_VENDOR_PROPERTIES += \
@@ -481,11 +480,10 @@ PRODUCT_PACKAGES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
-    libqti-perfd-client
+    android.hardware.power-service-qti
 
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+# Scroll Boost
+$(call soong_config_set_bool,qtipower,interaction_boost,true)
 
 # Luna Sf
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
@@ -508,10 +506,6 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/google/interfaces \
-    hardware/google/pixel \
-    hardware/lineage/interfaces/power-libperfmgr \
-    hardware/qcom-caf/common/libqti-perfd-client \
     hardware/xiaomi \
     vendor/qcom/opensource/usb/etc
 
