@@ -11,7 +11,9 @@ soong_namespace {
         "hardware/google/pixel/power-libperfmgr",
         "hardware/lineage/interfaces/power-libperfmgr",
         "hardware/qcom-caf/common/libqti-perfd-client",
-        "hardware/xiaomi"
+        "vendor/qcom/opensource/commonsys-intf/display",
+        "hardware/xiaomi",
+        "vendor/xiaomi/peridot"
     ],
 }
 

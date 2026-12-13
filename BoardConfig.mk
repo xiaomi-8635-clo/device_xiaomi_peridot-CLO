@@ -301,3 +301,6 @@ include vendor/xiaomi/peridot/BoardConfigVendor.mk
 
 # NotGameTurbo
 include packages/apps/NotGameTurbo/BoardConfig.mk
+
+# Display
+$(call soong_config_set_bool,qtidisplay,legacy_cwb_config,true)
