@@ -1,0 +1,27 @@
+on post-fs-data
+    mkdir /metadata/bootlogs 0775 root root
+    start bootlog_dmesg
+    start bootlog_full
+    start bootlog_err
+
+service bootlog_dmesg /vendor/bin/init.bootlog.sh
+    class late_start
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+service bootlog_full /system/bin/logcat -b all -v threadtime -f /metadata/bootlogs/logcat_full.txt -r 2048 -n 2
+    class late_start
+    user root
+    group root log
+    seclabel u:r:su:s0
+    disabled
+
+service bootlog_err /system/bin/logcat -b all -v threadtime *:W -f /metadata/bootlogs/logcat_err.txt -r 1024 -n 1
+    class late_start
+    user root
+    group root log
+    seclabel u:r:su:s0
+    disabled

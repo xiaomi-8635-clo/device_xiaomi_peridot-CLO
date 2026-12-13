@@ -243,11 +243,13 @@ PRODUCT_PACKAGES += \
     init.kernel.post_boot-cliffs.sh \
     init.kernel.post_boot-memory.sh \
     init.kernel.post_boot.sh \
+    init.bootlog.sh \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
     init.qcom.sh
 
 PRODUCT_PACKAGES += \
+    init.bootlog.rc \
     init.qcom.factory.rc \
     init.peridot.rc \
     init.qcom.rc \
