@@ -371,6 +371,7 @@ SPAMMY_LOG_TAGS_S := \
     QC-time-services \
     QC2Interface \
     QC2PerfCtrlUtil \
+    PERFHAL-CLIENT \
     AHAL \
     CCodec \
     CCodecConfig \
@@ -491,6 +492,43 @@ $(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/ges
 # PowerExt
 $(call soong_config_set,qtipower,mode_ext_lib,//device/xiaomi/peridot:libqtipower_ext_peridot)
 $(call soong_config_set,qtipower,boost_ext_lib,//device/xiaomi/peridot:libqtipower_ext_peridot)
+
+# Perf & QSPM (vendor/qcom/common)
+$(call inherit-product, vendor/qcom/common/system/perf/perf-vendor.mk)
+$(call inherit-product, vendor/qcom/common/vendor/perf/perf-vendor.mk)
+$(call inherit-product, vendor/qcom/common/vendor/qspm-6.1/qspm-6.1-vendor.mk)
+
+PRODUCT_BOOT_JARS += \
+    QPerformance \
+    UxPerformance
+
+PRODUCT_PACKAGES += \
+    android.hardware.thermal@2.0 \
+    android.hardware.thermal@2.0.vendor \
+    android.hardware.thermal-V1-ndk.vendor \
+    libavservices_minijail \
+    libavservices_minijail.vendor \
+    libprotobuf-cpp-full-21.12-vendorcompat \
+    libprotobuf-cpp-lite-21.12-vendorcompat \
+    libpsi.vendor \
+    libtflite \
+    vendor.qti.hardware.qspa-V1-ndk \
+    vendor.qti.hardware.servicetracker@1.1.vendor \
+    vendor.qti.hardware.servicetrackeraidl-V1-ndk.vendor
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sysconfig/workloadclassifier.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/workloadclassifier.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.perf-hal.ver=3.0 \
+    ro.vendor.perf.scroll_opt=true \
+    ro.vendor.qspm.enable=true \
+    ro.vendor.beluga.p=0x3 \
+    ro.vendor.beluga.c=0x4800 \
+    ro.vendor.beluga.s=0x900 \
+    ro.vendor.beluga.t=0x240 \
+    log.tag.vendor.qti.hardware.servicetrackeraidl-service=E
+
 
 # Luna Sf
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)

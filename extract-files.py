@@ -34,8 +34,11 @@ namespace_imports = [
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/display',
+    'vendor/qcom/common/system/perf',
     'vendor/qcom/common/vendor/display',
     'vendor/qcom/common/vendor/display/6.1',
+    'vendor/qcom/common/vendor/perf',
+    'vendor/qcom/common/vendor/qspm-6.1',
 ]
 
 def blob_fixup_graphic_buffer_size(
