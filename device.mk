@@ -658,3 +658,10 @@ $(call inherit-product-if-exists, device/xiaomi/peridot-miuicamera/device.mk)
 
 # NotGameTurbo
 $(call inherit-product, packages/apps/NotGameTurbo/notgameturbo.mk)
+
+# Thermal
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/thermal
+
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
