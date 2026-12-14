@@ -716,3 +716,7 @@ PRODUCT_PACKAGES += \
 
 # GameBar
 $(call inherit-product, packages/apps/GameBar/gamebar.mk)
+
+# PowerOpt dependency (libpowercore.so)
+PRODUCT_PACKAGES += \
+    vendor.display.config@1.0.vendor
